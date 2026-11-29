@@ -7,3 +7,4 @@ dist-beacon/
 test-results/
 playwright-report/
 .scratch/*/handoffs/
+azure-deployment/

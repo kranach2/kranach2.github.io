@@ -13,7 +13,8 @@ interface Props {
 }
 const { title, description, current, canonical = true } = Astro.props;
 // Page addresses carry no trailing slash, matching the nav's links.
-const path = Astro.url.pathname.replace(/(.)\/$/, "$1");
+// Pages build as name.html (see astro.config.mjs), so drop the file name too.
+const path = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
 const canonicalUrl = new URL(path, Astro.site).href;
 const previewImage = new URL("/og.png", Astro.site).href;
 // Cookie-free analytics, in production builds with a token only.

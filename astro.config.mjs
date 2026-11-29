@@ -4,8 +4,11 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   // Absolute URLs (sitemap, canonical links, link previews) are built from
-  // this: the Static Web App's default domain.
-  site: "https://calm-tree-04325ad00.1.azurestaticapps.net",
+  // this: the GitHub Pages user site.
+  site: "https://kranach2.github.io",
+  // info.html rather than info/index.html, so GitHub Pages serves /info
+  // directly instead of redirecting to /info/.
+  build: { format: "file" },
   env: {
     schema: {
       // Kishor's Cloudflare Web Analytics token. Without it, no beacon.

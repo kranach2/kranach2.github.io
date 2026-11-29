@@ -109,9 +109,9 @@ The look is Variant A (Editorial) from the Work page prototype: warm off-white o
 ### Stack and hosting
 
 - Astro with TypeScript and Tailwind CSS (ADR 0001). The site is fully static: no server runtime, near-zero client JavaScript. The only client scripts are the theme toggle, the copy-email button and the analytics beacon.
-- Hosting: Azure Static Web Apps, free tier, on the default `*.azurestaticapps.net` domain. No custom domain.
-- Deploy: a GitHub Actions workflow on push to main that installs, builds (which runs content schema validation), runs the Playwright suite against the built site, and deploys only if every step passes. The deployment token is a repository secret.
-- Provisioning the Static Web App resource and adding its deployment token as a secret is a human step (ready-for-human). The site's public URL is known only after provisioning; the sitemap, canonical URLs and link previews depend on it, so the site URL is a single config value set once it exists.
+- Hosting: GitHub Pages, as the user site at `kranach2.github.io`. No custom domain. (Azure Static Web Apps until 2026-11-29; see ADR 0003.)
+- Deploy: a GitHub Actions workflow on push to main that installs, builds (which runs content schema validation), runs the Playwright suite against the built site, and deploys to GitHub Pages only if every step passes. Pages deploys through GitHub's own Actions permissions, so no deployment token is needed.
+- The sitemap, canonical URLs and link previews depend on the site's public URL, so it is a single config value (`site` in `astro.config.mjs`). Pages are built as `name.html` so GitHub Pages serves addresses without a trailing slash.
 
 ### Routes
 

@@ -1,7 +1,7 @@
 import { publishedProjects } from "./published-projects";
 
 // The deployed origin, as configured by `site` in astro.config.mjs.
-export const site = "https://calm-tree-04325ad00.1.azurestaticapps.net";
+export const site = "https://kranach2.github.io";
 
 // The site built with a test analytics token, as served by playwright.config.ts.
 export const beaconSite = "http://localhost:4322";
